@@ -1,9 +1,9 @@
 import numpy as np
 
 from energy import (
-    kinetic_energy, 
-    potential_energy, 
-    total_energy, 
+    kinetic_energy,
+    potential_energy,
+    total_energy,
     initial_energy)
 from parameters import h, nsteps
 from pendulums import pendulum1, pendulum2
@@ -12,31 +12,30 @@ from equations import angular_acceleration1, angular_acceleration2
 def rk4_solve(angle1, angular_velocity1, angle2, angular_velocity2):
     # State vector
     state = [angle1, angular_velocity1, angle2, angular_velocity2]
-    
+
     # Temporary states used to evaluate the intermediate RK4 stages.
     state_mid2 = [0.0] * len(state)
     state_mid3 = [0.0] * len(state)
     state_mid4 = [0.0] * len(state)
-    
+
     xresult1 = [0.0] * nsteps
     yresult1 = [0.0] * nsteps
 
     xresult2 = [0.0] * nsteps
     yresult2 = [0.0] * nsteps
-        
+
     total_energy_list = []
     kinetic_energy_list = []
     potential_energy_list = []
     relative_energy_error = []
-    
 
     for i in range(nsteps):
-        
+
         # RK4 stage 1: k1 = F(y_n)
         k1 = [state[1], angular_acceleration1(state[0], state[2], state[1], state[3]), state[3], angular_acceleration2(state[0], state[2], state[1], state[3])]
         for j in range(len(state)):
             state_mid2[j] = state[j] + (h / 2) * k1[j]
-        
+
         # RK4 stage 2: k2 = F(y_n + h*k1/2)
         k2 = [state_mid2[1], angular_acceleration1(state_mid2[0], state_mid2[2], state_mid2[1], state_mid2[3]), state_mid2[3], angular_acceleration2(state_mid2[0], state_mid2[2], state_mid2[1], state_mid2[3])]
 
@@ -53,7 +52,7 @@ def rk4_solve(angle1, angular_velocity1, angle2, angular_velocity2):
         # Advance state: y_(n+1) = y_n + h/6 * (k1 + 2k2 + 2k3 + k4)
         for j in range(len(state)):
             state[j] = state[j] + (h / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j])
-        
+
         # Saving the value of each angle at every step, and converting to cartesian coordinates
         xresult1[i] = pendulum1.length * np.sin(state[0])
         yresult1[i] = -pendulum1.length * np.cos(state[0])

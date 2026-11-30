@@ -45,7 +45,3 @@ To change pendulum's starting conditions, change it at pendulum/pendulums.py
 - [x] Energy conservation analysis
 - [x] Animation
 - [ ] Chaos analysis
-
-## Project Plan
-
-See [Plan.md](Plan.md) for the full development roadmap.
